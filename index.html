@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert JFIF to JPG instantly with our free online tool. No software required, no upload to server, 100% secure and private. Drag & drop your JFIF file and download JPG in seconds.">
+    <title>Free Online JFIF to JPG Converter - Fast & Secure</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        /* 上传区域样式 */
+        .upload-area {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            background-color: #ecf0f1;
+            border-color: #2980b9;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        /* 隐藏文件输入 */
+        #file-input {
+            display: none;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        /* 结果区域样式 */
+        .result-area {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-info {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        /* 加载动画 */
+        .loader {
+            display: none;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 错误消息 */
+        .error-message {
+            color: #e74c3c;
+            margin: 10px 0;
+            display: none;
+        }
+
+        /* 广告区域 */
+        .ad-container {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .ad-placeholder {
+            padding: 15px;
+            background-color: #eee;
+            border-radius: 5px;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 40px;
+            text-align: left;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-item h3 {
+            font-size: 18px;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        .faq-item p {
+            font-size: 16px;
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            color: #95a5a6;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JFIF to JPG Converter (Free & Secure)</h1>
+        <p>Convert your JFIF images to JPG instantly. The conversion happens in your browser — your files are never uploaded to any server.</p>
+        
+        <!-- Upload Area -->
+        <div class="upload-area" id="drop-area">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">Drag & drop your JFIF file here, or click to upload.</div>
+            <div class="upload-subtext">Supports .jfif format</div>
+            <input type="file" id="file-input" accept=".jfif,image/jpeg" />
+        </div>
+        
+        <!-- Loading Animation -->
+        <div class="loader" id="loader"></div>
+        
+        <!-- Error Message -->
+        <div class="error-message" id="error-message"></div>
+        
+        <!-- Result Area -->
+        <div class="result-area" id="result-area">
+            <h2>✅ Conversion complete!</h2>
+            <p>Click the button below to download your JPG file.</p>
+            <div class="file-info" id="file-info"></div>
+            <img class="preview-image" id="preview-image" alt="Converted image preview" />
+            <button class="btn" id="download-btn">Download JPG</button>
+            <button class="btn" id="convert-another-btn">Convert Another</button>
+        </div>
+        
+        <!-- FAQ Section for SEO -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h3>What is a JFIF file?</h3>
+                <p>JFIF (JPEG File Interchange Format) is a lightweight image format. Some software saves images in JFIF instead of JPG.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Is it safe to use this converter?</h3>
+                <p>Yes. All conversions happen in your browser. Your files are never uploaded to our servers.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Does it work on mobile?</h3>
+                <p>Yes, our tool works on desktop, tablet, and mobile browsers.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Can I convert multiple JFIF files?</h3>
+                <p>This version supports one file at a time. A batch version is coming soon.</p>
+            </div>
+        </div>
+        
+        <!-- Ad Container - Reserved for Google AdSense (temporarily hidden) -->
+        <div id="adsense" class="ad-container" style="display: none;">
+            <div class="ad-placeholder">
+                <!-- Ad space reserved for future Google AdSense code -->
+                Ad space reserved for Google AdSense
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; 2025 Free Online JFIF to JPG Converter | All conversions happen locally, protecting your privacy
+    </footer>
+
+    <script>
+        // Get DOM elements
+        const dropArea = document.getElementById('drop-area');
+        const fileInput = document.getElementById('file-input');
+        const loader = document.getElementById('loader');
+        const errorMessage = document.getElementById('error-message');
+        const resultArea = document.getElementById('result-area');
+        const fileInfo = document.getElementById('file-info');
+        const previewImage = document.getElementById('preview-image');
+        const downloadBtn = document.getElementById('download-btn');
+        const convertAnotherBtn = document.getElementById('convert-another-btn');
+        
+        // Global variables
+        let convertedImageData = null;
+        let originalFileName = '';
+        
+        // Event listener - Click upload area
+        dropArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // Event listener - File selection
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        // Event listener - Drag and drop related
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('dragover');
+        }
+        
+        // Event listener - File drop
+        dropArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+        
+        // Handle selected file
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+        
+        // Process files
+        function handleFiles(files) {
+            if (files.length === 0) return;
+            
+            const file = files[0];
+            originalFileName = file.name;
+            
+            // Check file type
+            if (!file.name.toLowerCase().endsWith('.jfif') && 
+                file.type !== 'image/jpeg') {
+                showError('Please upload a .jfif format image file');
+                return;
+            }
+            
+            // Reset UI
+            resetUI();
+            
+            // Show loading animation
+            loader.style.display = 'block';
+            
+            // Convert image
+            convertImage(file);
+        }
+        
+        // Convert image - from JFIF to JPG
+        function convertImage(file) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                // Create image object
+                const img = new Image();
+                
+                img.onload = function() {
+                    // Use Canvas API for format conversion
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Convert to JPG format
+                    // Note: The 'image/jpeg' parameter specifies the output format
+                    // To extend support for other formats in the future, just modify this parameter, for example:
+                    // 'image/png' for PNG format
+                    // 'image/webp' for WebP format
+                    // 'application/pdf' for PDF format
+                    try {
+                        // Convert to JPG format (MIME type is image/jpeg)
+                        convertedImageData = canvas.toDataURL('image/jpeg', 0.92);
+                        
+                        // Show preview
+                        previewImage.src = convertedImageData;
+                        
+                        // Display file information
+                        const newFileName = originalFileName.replace(/\.jfif$/i, '.jpg');
+                        fileInfo.textContent = `Original: ${originalFileName} → New: ${newFileName}`;
+                        
+                        // Hide loading animation, show results
+                        loader.style.display = 'none';
+                        resultArea.style.display = 'block';
+                    } catch (error) {
+                        showError('Image conversion failed: ' + error.message);
+                        loader.style.display = 'none';
+                    }
+                };
+                
+                img.onerror = function() {
+                    showError('Unable to load image. Please ensure the file format is correct.');
+                    loader.style.display = 'none';
+                };
+                
+                // 设置图片源
+                img.src = e.target.result;
+            };
+            
+            reader.onerror = function() {
+                showError('Failed to read file. Please try again.');
+                loader.style.display = 'none';
+            };
+            
+            // Read file as DataURL
+            reader.readAsDataURL(file);
+        }
+        
+        // Download the converted image
+        downloadBtn.addEventListener('click', () => {
+            if (!convertedImageData) return;
+            
+            const link = document.createElement('a');
+            link.href = convertedImageData;
+            link.download = originalFileName.replace(/\.jfif$/i, '.jpg');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        // Convert another image
+        convertAnotherBtn.addEventListener('click', () => {
+            resetUI();
+            fileInput.value = '';
+        });
+        
+        // Show error message
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+        
+        // Reset UI
+        function resetUI() {
+            errorMessage.style.display = 'none';
+            resultArea.style.display = 'none';
+            loader.style.display = 'none';
+            convertedImageData = null;
+            originalFileName = '';
+        }
+        
+        /*
+         * 扩展性注释：
+         * 
+         * 1. 支持更多图片格式转换：
+         *    - 修改 fileInput 的 accept 属性，添加更多支持的格式
+         *    - 修改 handleFiles 函数中的文件类型检查逻辑
+         *    - 在 convertImage 函数中，根据输入文件类型和目标类型选择不同的转换参数
+         *    - 例如，要添加 PNG 转换，可以添加一个格式选择器，并修改 canvas.toDataURL() 的参数
+         * 
+         * 2. 批量转换功能：
+         *    - 修改 fileInput 添加 multiple 属性
+         *    - 更新 handleFiles 函数以处理多个文件
+         *    - 创建一个队列系统来依次处理每个文件
+         *    - 添加一个结果列表来显示所有转换后的图片
+         *    - 提供批量下载选项（可能需要使用 JSZip 库来创建 ZIP 文件）
+         * 
+         * 3. 图片压缩选项：
+         *    - 添加一个质量滑块控件
+         *    - 将滑块值传递给 canvas.toDataURL() 的第二个参数
+         *    - 显示压缩前后的文件大小比较
+         * 
+         * 4. 图片尺寸调整：
+         *    - 添加宽度/高度输入字段
+         *    - 在 Canvas 绘制前调整尺寸
+         *    - 提供保持宽高比的选项
+         */
+    </script>
+</body>
+</html>
